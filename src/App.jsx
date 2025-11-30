@@ -1,3 +1,5 @@
+const BASE_URL = import.meta.env.BASE_URL;
+
 import React, { useState, useEffect, createContext, useContext } from 'react';
 import {
   Heart,
@@ -24,7 +26,10 @@ const MusicContext = createContext({
 
 const MusicProvider = ({ children }) => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [audio] = useState(() => new Audio('/assets/love-theme.mp3'));
+  const [audio] = useState(
+  () => new Audio(`${import.meta.env.BASE_URL}assets/love-theme.mp3`)
+);
+
 
   useEffect(() => {
     audio.loop = true;
@@ -95,35 +100,36 @@ const TIMELINE_EVENTS = [
 const GALLERY_PHOTOS = [
   {
     id: 1,
-    src: '/photos/first.jpg',
+    src: `${BASE_URL}photos/first.jpg`,
     caption: 'Наша первая фотография вместе'
   },
   {
     id: 2,
-    src: '/photos/dinner.jpg',
+    src: `${BASE_URL}photos/dinner.jpg`,
     caption: 'Романтический ужин'
   },
   {
     id: 3,
-    src: '/photos/childhood.jpg',
+    src: `${BASE_URL}photos/childhood.jpg`,
     caption: 'Детская мечта'
   },
   {
     id: 4,
-    src: '/photos/mirror.jpg',
+    src: `${BASE_URL}photos/mirror.jpg`,
     caption: 'Фото, которое хочется пересматривать'
   },
   {
     id: 5,
-    src: '/photos/mechet.jpg',
+    src: `${BASE_URL}photos/mechet.jpg`,
     caption: 'Фотография в мечети'
   },
   {
     id: 6,
-    src: '/photos/quatro.jpg',
+    src: `${BASE_URL}photos/quatro.jpg`,
     caption: 'Катание на квадроциклах'
   }
 ];
+
 
 const MAP_PLACES = [
   {
